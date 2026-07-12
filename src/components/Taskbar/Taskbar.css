@@ -1,0 +1,65 @@
+.taskbar {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  height: 48px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 12, 12, 0.88);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.taskbar button {
+  color: inherit;
+  font: inherit;
+}
+
+.taskbar__start {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  background: var(--text);
+  color: var(--bg) !important;
+  cursor: pointer;
+}
+
+.taskbar__mark {
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.taskbar__application {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.taskbar__system {
+  height: 34px;
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 12px;
+  color: var(--text);
+  font-size: 12px;
+}

@@ -1,0 +1,100 @@
+.boot {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, #121712 0%, var(--bg) 62%),
+    var(--bg);
+  color: var(--accent);
+  font-family: "IBM Plex Mono", monospace;
+}
+
+.boot__terminal {
+  width: min(680px, calc(100vw - 48px));
+  position: relative;
+  z-index: 2;
+}
+
+.boot__eyebrow {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+.boot h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(48px, 9vw, 94px);
+  line-height: 0.9;
+  letter-spacing: -0.07em;
+}
+
+.boot__version {
+  margin-top: 16px;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.boot__divider {
+  width: 100%;
+  height: 1px;
+  margin: 28px 0;
+  background: var(--border);
+}
+
+.boot__log {
+  min-height: 210px;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+}
+
+.boot__log p {
+  margin: 0;
+}
+
+.boot__log span {
+  color: var(--text-muted);
+}
+
+.boot__cursor {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--accent) !important;
+  animation: boot-blink 0.7s steps(1) infinite;
+}
+
+.boot__footer {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  z-index: 2;
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.boot__scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.14;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 3px,
+    rgba(255, 255, 255, 0.09) 4px
+  );
+}
+
+@keyframes boot-blink {
+  50% {
+    opacity: 0;
+  }
+}
