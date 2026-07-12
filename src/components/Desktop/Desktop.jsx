@@ -1,3 +1,4 @@
+import ProjectViewer from "../ProjectViewer/ProjectViewer";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -29,12 +30,41 @@ const desktopItems = [
 
 export default function Desktop() {
   const [activeWindow, setActiveWindow] = useState(null);
-
+const [selectedProject, setSelectedProject] = useState(null);
   function openItem(id) {
     setActiveWindow(id);
   }
 
   function closeWindow() {
+  function openProject(project) {
+  setSelectedProject(project);
+}
+
+function closeProject() {
+  setSelectedProject(null);
+}
+
+function showPreviousProject() {
+  const currentIndex = projects.findIndex(
+    (project) => project.id === selectedProject.id
+  );
+
+  const previousIndex =
+    currentIndex === 0 ? projects.length - 1 : currentIndex - 1;
+
+  setSelectedProject(projects[previousIndex]);
+}
+
+function showNextProject() {
+  const currentIndex = projects.findIndex(
+    (project) => project.id === selectedProject.id
+  );
+
+  const nextIndex =
+    currentIndex === projects.length - 1 ? 0 : currentIndex + 1;
+
+  setSelectedProject(projects[nextIndex]);
+}
     setActiveWindow(null);
   }
 
@@ -58,6 +88,7 @@ export default function Desktop() {
             className="desktop-icon"
             type="button"
             key={id}
+            onClick={() => onOpenProject(project)}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08 * index }}
@@ -89,17 +120,19 @@ export default function Desktop() {
         {activeWindow === "archive" && (
           <Window
             key="archive"
+            onClick={() => onOpenProject(project)}
             title="ARCHIVE"
             onClose={closeWindow}
             onMinimise={closeWindow}
           >
-            <ArchiveContent />
+           <ArchiveContent onOpenProject={openProject} />
           </Window>
         )}
 
         {activeWindow && activeWindow !== "archive" && (
           <Window
             key={activeWindow}
+            onClick={() => onOpenProject(project)}
             title={activeWindow.toUpperCase()}
             onClose={closeWindow}
             onMinimise={closeWindow}
@@ -109,13 +142,24 @@ export default function Desktop() {
           </Window>
         )}
       </AnimatePresence>
-
+<AnimatePresence>
+  {selectedProject && (
+    <ProjectViewer
+      key={selectedProject.id}
+      onClick={() => onOpenProject(project)}
+      project={selectedProject}
+      onClose={closeProject}
+      onPrevious={showPreviousProject}
+      onNext={showNextProject}
+    />
+  )}
+</AnimatePresence>
       <Taskbar />
     </motion.main>
   );
 }
 
-function ArchiveContent() {
+function ArchiveContent({ onOpenProject }) {
   return (
     <div className="archive">
       <header className="archive__header">
@@ -133,6 +177,7 @@ function ArchiveContent() {
             className="project-card"
             type="button"
             key={project.id}
+            onClick={() => onOpenProject(project)}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: index * 0.06 }}

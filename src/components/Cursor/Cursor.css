@@ -1,0 +1,63 @@
+@media (pointer: fine) {
+  body,
+  button,
+  a {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 28px;
+    height: 34px;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.15s ease,
+      filter 0.15s ease;
+    will-change: transform;
+  }
+
+  .custom-cursor--visible {
+    opacity: 1;
+  }
+
+  .custom-cursor__arrow {
+    width: 28px;
+    height: 34px;
+    display: block;
+    filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.45));
+  }
+
+  .custom-cursor__label {
+    position: absolute;
+    top: 28px;
+    left: 22px;
+    display: none;
+    padding: 4px 6px;
+    border: 1px solid var(--bg);
+    background: var(--accent);
+    color: var(--bg);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .custom-cursor--pointer .custom-cursor__arrow {
+    transform: rotate(-8deg) scale(1.08);
+  }
+
+  .custom-cursor--pointer .custom-cursor__label {
+    display: block;
+  }
+}
+
+@media (pointer: coarse) {
+  .custom-cursor {
+    display: none;
+  }
+}
