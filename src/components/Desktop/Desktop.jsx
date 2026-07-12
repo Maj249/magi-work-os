@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   FaFolderOpen,
   FaPenRuler,
@@ -9,21 +10,34 @@ import {
   FaEnvelope,
   FaTrashCan,
 } from "react-icons/fa6";
+
 import Taskbar from "../Taskbar/Taskbar";
+import Window from "../Window/Window";
+import { projects } from "../../data/projects";
 import "./Desktop.css";
 
 const desktopItems = [
-  { name: "ARCHIVE", icon: FaFolderOpen },
-  { name: "SKETCHBOOKS", icon: FaPenRuler },
-  { name: "OBJECTS", icon: FaCube },
-  { name: "EXPERIMENTS", icon: FaFlask },
-  { name: "PHOTOGRAPHY", icon: FaImage },
-  { name: "RESUME.PDF", icon: FaFilePdf },
-  { name: "CONTACT.EXE", icon: FaEnvelope },
-  { name: "RECYCLE BIN", icon: FaTrashCan },
+  { id: "archive", name: "ARCHIVE", icon: FaFolderOpen },
+  { id: "sketchbooks", name: "SKETCHBOOKS", icon: FaPenRuler },
+  { id: "objects", name: "OBJECTS", icon: FaCube },
+  { id: "experiments", name: "EXPERIMENTS", icon: FaFlask },
+  { id: "photography", name: "PHOTOGRAPHY", icon: FaImage },
+  { id: "resume", name: "RESUME.PDF", icon: FaFilePdf },
+  { id: "contact", name: "CONTACT.EXE", icon: FaEnvelope },
+  { id: "bin", name: "RECYCLE BIN", icon: FaTrashCan },
 ];
 
 export default function Desktop() {
+  const [activeWindow, setActiveWindow] = useState(null);
+
+  function openItem(id) {
+    setActiveWindow(id);
+  }
+
+  function closeWindow() {
+    setActiveWindow(null);
+  }
+
   return (
     <motion.main
       className="desktop"
@@ -39,20 +53,23 @@ export default function Desktop() {
       </header>
 
       <section className="desktop__icons">
-        {desktopItems.map(({ name, icon: Icon }, index) => (
+        {desktopItems.map(({ id, name, icon: Icon }, index) => (
           <motion.button
             className="desktop-icon"
             type="button"
-            key={name}
+            key={id}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.08 * index }}
             whileHover={{ y: -4 }}
             whileTap={{ scale: 0.96 }}
+            onDoubleClick={() => openItem(id)}
+            onClick={() => openItem(id)}
           >
             <span className="desktop-icon__image">
               <Icon />
             </span>
+
             <span>{name}</span>
           </motion.button>
         ))}
@@ -60,11 +77,104 @@ export default function Desktop() {
 
       <section className="desktop__statement">
         <p>CREATIVE ARCHIVE</p>
-        <h1>MAGI'S<br />WORK_OS</h1>
+        <h1>
+          MAGI'S
+          <br />
+          WORK_OS
+        </h1>
         <span>SELECT A FILE TO BEGIN.</span>
       </section>
 
+      <AnimatePresence>
+        {activeWindow === "archive" && (
+          <Window
+            key="archive"
+            title="ARCHIVE"
+            onClose={closeWindow}
+            onMinimise={closeWindow}
+          >
+            <ArchiveContent />
+          </Window>
+        )}
+
+        {activeWindow && activeWindow !== "archive" && (
+          <Window
+            key={activeWindow}
+            title={activeWindow.toUpperCase()}
+            onClose={closeWindow}
+            onMinimise={closeWindow}
+            width={520}
+          >
+            <PlaceholderContent title={activeWindow} />
+          </Window>
+        )}
+      </AnimatePresence>
+
       <Taskbar />
     </motion.main>
+  );
+}
+
+function ArchiveContent() {
+  return (
+    <div className="archive">
+      <header className="archive__header">
+        <div>
+          <p>MAGI DRIVE / COMPLETE ARCHIVE</p>
+          <h2>SELECTED WORK</h2>
+        </div>
+
+        <span>{projects.length} ITEMS</span>
+      </header>
+
+      <div className="archive__grid">
+        {projects.map((project, index) => (
+          <motion.button
+            className="project-card"
+            type="button"
+            key={project.id}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.06 }}
+          >
+            <div className="project-card__image">
+              {project.image ? (
+                <img src={project.image} alt={project.title} />
+              ) : (
+                <span>IMAGE_PENDING</span>
+              )}
+
+              <strong>0{project.id}</strong>
+            </div>
+
+            <div className="project-card__details">
+              <h3>{project.title}</h3>
+              <p>{project.category}</p>
+              <span>{project.year}</span>
+            </div>
+          </motion.button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PlaceholderContent({ title }) {
+  const messages = {
+    sketchbooks: "SKETCH ARCHIVE CURRENTLY BEING INDEXED.",
+    objects: "OBJECT FILES CURRENTLY BEING INDEXED.",
+    experiments: "EXPERIMENTAL DATA CURRENTLY BEING INDEXED.",
+    photography: "PHOTOGRAPHIC ARCHIVE CURRENTLY BEING INDEXED.",
+    resume: "RESUME.PDF WILL BE ADDED BEFORE RELEASE.",
+    contact: "CONTACT TERMINAL COMING ONLINE SOON.",
+    bin: "NOTHING DELETED. EVERY BAD IDEA MAY BECOME A GOOD ONE.",
+  };
+
+  return (
+    <div className="placeholder-window">
+      <p>DIRECTORY: {title.toUpperCase()}</p>
+      <h2>{messages[title]}</h2>
+      <span>STATUS: UNDER CONSTRUCTION</span>
+    </div>
   );
 }
